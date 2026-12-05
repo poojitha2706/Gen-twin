@@ -17,7 +17,9 @@ export function Sidebar() {
         {!collapsed && <span className="font-semibold">GenTwin Vision</span>}
       </div>
       <nav aria-label="Main" className="flex-1 space-y-4 overflow-y-auto p-2">
-        {NAV_GROUPS.map((g) => (
+        {NAV_GROUPS.map((g) => ({ ...g, items: g.items.filter((i) => i.phase <= BUILT_PHASE) }))
+  .filter((g) => g.items.length > 0)
+  .map((g) => (
           <div key={g.label}>
             {!collapsed && <p className="px-2 pb-1 text-xs text-muted">{g.label}</p>}
             <ul className="space-y-0.5">
