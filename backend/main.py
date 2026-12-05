@@ -1,3 +1,4 @@
+import os
 import json
 import uuid
 import datetime
@@ -15,9 +16,10 @@ app = FastAPI(title="GenTwin Vision Backend")
 
 # Lets the dashboard (a different port/domain) call this API.
 # Tighten this to your frontend URL when you deploy.
+ORIGINS = [o.strip() for o in os.getenv("FRONTEND_ORIGINS", "*").split(",") if o.strip()]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=ORIGINS,
     allow_methods=["*"],
     allow_headers=["*"],
 )
