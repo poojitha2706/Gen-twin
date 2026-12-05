@@ -15,7 +15,7 @@ Create `.env` from `.env.example`:
 BACKEND_URL=https://gen-twin.onrender.com/anomaly
 MACHINE_ID=machine_01
 ```
-Download the trained weights from the team Drive (<PASTE LINK HERE>) and save them as
+Download the trained weights from the team Drive (<https://drive.google.com/file/d/1_B3Tit7Q_zPRTnSVBhgA_d12fdbdsr5h/view?usp=sharing>) and save them as
 `models/best.pt`. Weights and datasets are not stored in Git.
 
 ## Run
@@ -53,3 +53,4 @@ Colab T4).
 Inference takes about 6 ms per image. Crazing is the weakest class: it is faint, fine-grained
 cracking and the model misses most of it. The test set is small (25 to 40 images per class), so
 per-class numbers are noisy.
+
